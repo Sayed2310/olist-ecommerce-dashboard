@@ -1,8 +1,10 @@
 # Olist E-commerce Sales & Customer Analytics (Streamlit + Plotly)
 
 ![KPI overview](01-kpi-overview.png)
-![Sales trends](02-sales-trends.png)
-![Revenue by state](03-revenue-by-state.png)
+![Sales performance](02-sales-performance.png)
+![Delivery performance](03-delivery-performance.png)
+![Satisfaction vs delivery](04-satisfaction-vs-delivery.png)
+![Insights and actions](05-insights-actions.png)
 
 ## Setup
 ```bash
