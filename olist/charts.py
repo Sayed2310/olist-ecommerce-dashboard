@@ -224,6 +224,7 @@ def late_trend(ms):
     _base(fig, "Late deliveries spike around peak-demand months" if len(spikes) else "Late deliveries by month",
           340, None, "Late deliveries (% of orders)")
     fig.update_yaxes(rangemode="tozero")
+    if metric != "orders": fig.update_layout(yaxis2=dict(title="Orders (right axis)", showgrid=False, rangemode="tozero"))
     return fig
 
 
