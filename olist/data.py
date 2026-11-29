@@ -2,9 +2,9 @@
 
 Produces two clean tables:
   items  : one row per order item (revenue grain) with order attributes attached
-  orders : one row per order that has items (delivery / review / customer grain)
-Orders without items (775 rows, mostly unavailable/canceled) are dropped: they have no revenue
-and the reference customer/order counts are defined on orders with items.
+  orders : one row per order (delivery / review / customer grain)
+Orders without items (~775, mostly unavailable/canceled) are KEPT in `orders`: they have no revenue
+but the customer and repeat-purchase reference counts include them. Revenue/order KPIs come from `items`.
 """
 from pathlib import Path
 import numpy as np
@@ -39,7 +39,7 @@ def build_model(raw: dict) -> dict:
     cust, prod, tr, rev = raw["customers"], raw["products"], raw["translation"], raw["reviews"]
 
     # --- order grain -------------------------------------------------------------
-    o = o[o["order_id"].isin(it["order_id"])].merge(
+    o = o.merge(
         cust[["customer_id", "customer_unique_id", "customer_state"]], on="customer_id", how="left")
     o = o.rename(columns={"order_purchase_timestamp": "purchase_ts", "order_status": "status",
                           "order_delivered_customer_date": "delivered_ts",

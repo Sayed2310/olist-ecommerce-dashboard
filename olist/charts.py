@@ -73,6 +73,8 @@ def monthly_trend(ms, metric, selected_month=None):
     title = f"{name} peaked in {pk:%b %Y}" + (" and has since levelled off" if len(p18) >= 4 else "")
     _base(fig, title, 380, None, f"{name} ({unit})", True)
     fig.update_yaxes(rangemode="tozero")
+    if metric != "orders":
+        fig.update_layout(yaxis2=dict(title="Orders (right axis)", showgrid=False, rangemode="tozero"))
     return fig
 
 
@@ -224,7 +226,6 @@ def late_trend(ms):
     _base(fig, "Late deliveries spike around peak-demand months" if len(spikes) else "Late deliveries by month",
           340, None, "Late deliveries (% of orders)")
     fig.update_yaxes(rangemode="tozero")
-    if metric != "orders": fig.update_layout(yaxis2=dict(title="Orders (right axis)", showgrid=False, rangemode="tozero"))
     return fig
 
 

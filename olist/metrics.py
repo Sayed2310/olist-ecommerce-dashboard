@@ -27,23 +27,26 @@ class Filters:
 
 def apply_filters(model: dict, f: Filters, skip: tuple = ()):
     """Return (items, orders). `skip` names cross-filter dimensions a chart must ignore so a
-    clicked bar does not erase its own siblings ('state', 'category', 'month')."""
-    it = model["items"]
-    m = pd.Series(True, index=it.index)
-    if f.xf_month is not None and "month" not in skip:
-        m &= it["month"] == f.xf_month
-    elif "month" not in skip:
-        m &= it["month"].between(f.start, f.end)
-    for col, sel, xf, key in (("state", f.states, f.xf_state, "state"),
-                              ("category", f.categories, f.xf_category, "category")):
-        if sel: m &= it[col].isin(sel)
-        if xf is not None and key not in skip: m &= it[col] == xf
-    if f.statuses: m &= it["status"].isin(f.statuses)
-    if set(f.delivery) != {"On-time", "Late"}:
-        m &= it["delivery_status"].isin(f.delivery)
-    items = it[m]
-    orders = model["orders"]
-    return items, orders[orders["order_id"].isin(items["order_id"].unique())]
+    clicked bar does not erase its own siblings ('state', 'category', 'month').
+    Orders are filtered on their own columns, so orders without items (no revenue) still count
+    for customers/retention; a category filter restricts orders to those with matching items."""
+    it, od = model["items"], model["orders"]
+    def mask(df, with_category):
+        m = pd.Series(True, index=df.index)
+        if f.xf_month is not None and "month" not in skip: m &= df["month"] == f.xf_month
+        elif "month" not in skip: m &= df["month"].between(f.start, f.end)
+        if f.states: m &= df["state"].isin(f.states)
+        if f.xf_state is not None and "state" not in skip: m &= df["state"] == f.xf_state
+        if with_category:
+            if f.categories: m &= df["category"].isin(f.categories)
+            if f.xf_category is not None and "category" not in skip: m &= df["category"] == f.xf_category
+        if f.statuses: m &= df["status"].isin(f.statuses)
+        if set(f.delivery) != {"On-time", "Late"}: m &= df["delivery_status"].isin(f.delivery)
+        return m
+    items = it[mask(it, True)]
+    by_cat = bool(f.categories) or (f.xf_category is not None and "category" not in skip)
+    orders = od[od["order_id"].isin(items["order_id"].unique())] if by_cat else od[mask(od, False)]
+    return items, orders
 
 
 def shift_back(f: Filters) -> Filters:
