@@ -6,6 +6,15 @@
 ![Satisfaction vs delivery](04-satisfaction-vs-delivery.png)
 ![Insights and actions](05-insights-actions.png)
 
+## Key findings
+- Revenue of R$ 13.59M across 98,666 orders (AOV R$ 137.75). It peaked in Nov 2017 and has been flat through 2018.
+- Only 3.12% of customers ordered more than once, so retention is the biggest growth opportunity.
+- 8.1% of deliveries arrive late, and late orders average 2.57 stars vs 4.29 for on-time ones.
+- The top 3 categories (health_beauty, watches_gifts, bed_bath_table) bring about 26% of revenue.
+
+## Data
+Download the Olist Brazilian E-Commerce dataset from Kaggle and place the CSVs in a `data/` folder.
+
 ## Setup
 ```bash
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
