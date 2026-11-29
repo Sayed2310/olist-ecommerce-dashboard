@@ -1,5 +1,9 @@
 # Olist E-commerce Sales & Customer Analytics (Streamlit + Plotly)
 
+![KPI overview](01-kpi-overview.png)
+![Sales trends](02-sales-trends.png)
+![Revenue by state](03-revenue-by-state.png)
+
 ## Setup
 ```bash
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
